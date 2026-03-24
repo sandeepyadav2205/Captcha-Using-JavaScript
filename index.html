@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Captcha-Verification</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .captchaContainer {
+            background-color: #EDEDED;
+            height: 220px;
+            width: 500px;
+            border-radius: 10px;
+            padding: 48px;
+        }
+
+        .captchaContainer>p {
+            color: #9FA4A5;
+        }
+
+        .rightMsg {
+            margin-top: 25px;
+            background-color: #B2DE7D;
+            height: 30px;
+            padding: 0 15px;
+            border-radius: 6px;
+            border: 3px solid #3A9902;
+            align-items: center;
+            justify-content: space-between;
+            display: none;
+        }
+
+        .rightMsg > div{
+            
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .rightMsg div>i {
+            color: #369503;
+            border-radius: 50%;
+            font-size: 18px;
+        }
+
+        .rightMsg div>p {
+            color: #4E6823;
+        }
+
+        .rightMsg > i{
+            cursor: pointer;
+            color: #369503;
+        }
+
+        .wrongMsg {
+            margin-top: 25px;
+            background-color: #ecc1c1;
+            height: 30px;
+            padding: 0 15px;
+            border-radius: 6px;
+            border: 3px solid #990202;
+            align-items: center;
+            justify-content: space-between;
+            display: none;
+        }
+
+        .wrongMsg>div {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .wrongMsg div>i {
+            color: #950303;
+            border-radius: 50%;
+            font-size: 18px;
+        }
+
+        .wrongMsg div>p {
+            color: #4E6823;
+        }
+
+        .wrongMsg > i{
+            cursor: pointer;
+            color: #950303;
+        }
+
+        .cpt {
+            margin-top: 35px;
+            display: flex;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .captchaBox {
+            height: 70px;
+            width: 200px;
+            border: 3px solid #787878;
+            background: url('https://ssmalarmas.com/captcha/backgrounds/bg6.png');
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .captchaBox>p {
+            font-size: 35px;
+            letter-spacing: 10px;
+            font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+            text-decoration: line-through;
+        }
+
+        .change {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .change>i {
+            font-size: 20px;
+            color: #6AA64C;
+            cursor: pointer;
+        }
+
+        .change>p {
+            font-size: 18px;
+            color: #68686C;
+        }
+
+        .captchaInput {
+            outline: none;
+            padding: 8px 8px;
+        }
+
+        button {
+            border: none;
+            padding: 8px 18px;
+            margin-top: 20px;
+            background: linear-gradient(to right, rgb(190, 129, 187), rgb(101, 201, 201));
+            border-radius: 4px;
+            cursor: pointer;
+            color: white;
+            font-size: 18px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="captchaContainer">
+        <p>Use the form below to test functionality of Securimage.</p>
+        <div class="rightMsg">
+            <div>
+                <i class="fa-solid fa-circle-check"></i>
+            <p>The code was entered correctly.</p>
+            </div>
+            <i class="fa-solid fa-xmark"></i>
+        </div>
+        <div class="wrongMsg">
+            <div>
+                <i class="fa-solid fa-circle-exclamation"></i>
+                <p>Wrong Captcha.</p>
+            </div>
+            <i class="fa-solid fa-xmark"></i>
+        </div>
+
+        <div class="cpt">
+            <div class="captchaBox">
+                <p class="captcha"></p>
+            </div>
+            <div class="captchaValue">
+                <div class="change">
+                    <i class="fa-solid fa-rotate" id="changeCaptcha"></i>
+                    <p>Enter code:</p>
+                </div>
+                <input type="text" class="captchaInput">
+            </div>
+        </div>
+
+        <button id="Submit">Submit Form</button>
+    </div>
+
+
+    <script src="script.js"></script>
+</body>
+
+</html>
